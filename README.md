@@ -1,7 +1,7 @@
 # Lumbre — lenguaje de programación en español
-Lumbre es un lenguaje de programación en español, hecho para que programar sea fácil. Esta es la primera versión de prueba pública: gratis de bajar y de usar. La seguimos mejorando sin parar, y lo que la gente encuentre lo vamos arreglando.
+Lumbre es un lenguaje de programación en español, hecho para que programar sea fácil. Esta es la primera versión final pública: gratis de bajar y de usar. La seguimos mejorando sin parar, y lo que la gente encuentre lo vamos arreglando.
 ## Descarga
-Baja la versión 3.1.0 (versión de prueba pública) desde Releases, para Windows, macOS o Linux. Verifica los archivos con `sha256sum -c CHECKSUMS`.
+Baja la versión 3.1.0 (versión final pública) desde Releases, para Windows, macOS o Linux. Verifica los archivos con `sha256sum -c CHECKSUMS`.
 ## Cómo se instala
 - Windows: instala Python 3.8 o más nuevo desde python.org marcando la casilla «Add python.exe to PATH», descomprime el zip donde quieras (por ejemplo C:\lumbre) y corre `lumbre.bat --version` (debe decir «Lumbre 3.1.0»).
 - macOS: descomprime el archivo, entra a la carpeta y corre `./instalar.sh`; después `lumbre --version`. Requiere Python 3.8 o más nuevo.
