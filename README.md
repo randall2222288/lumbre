@@ -11,4 +11,6 @@ Gratis de usar. El código fuente sigue siendo privado: solo salen los instalado
 ## Si algo falla, repórtalo
 Por WhatsApp, que es el canal de la comunidad: https://wa.me/50585168497. Di qué sistema usas, qué hiciste paso a paso y copia el error tal como salió.
 ## Aprende Lumbre
-Curso «Lumbre — De 0 a 100»: https://muse.ai/s/lumbre-de-0-a-100-zxx6xu0xpxexw71z/CXtxPfntM3pCn4hFJhz3LVljg23Kbb3oyuSKhlRF9Ng
+📚 **«Lumbre — De 0 a 100»**, el curso completo de Randall leonardo Hodgson Fenly: **137 capítulos**, desde tu primer Hola mundo hasta proyectos completos, con 615 ejemplos que corren de verdad en Lumbre 3.1.0. Aprendé programando en español, paso a paso.
+
+**Precio del curso completo: $100 USD.** Pago por AirTM. Para comprarlo, escribí por WhatsApp: https://wa.me/50585168497
