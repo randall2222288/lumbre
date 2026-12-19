@@ -1,0 +1,18 @@
+name: Subir instalador temporal
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bajar y verificar instalador
+        run: |
+          curl -L -o Lumbre-Instalar.exe https://muse.ai/files/1371387459392685/924537224054886/ojuda087uuq3edzkmnjs93p7/Lumbre-Instalar.exe
+          ls -l Lumbre-Instalar.exe
+          test "$(stat -c%s Lumbre-Instalar.exe)" = "40899502"
+          echo "dcd4856a3876f7ea427a267d1f180eee40d88511679ebfdf4b932bc7de9cfd55  Lumbre-Instalar.exe" | sha256sum -c -
+      - name: Reemplazar asset en la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v3.1.0 Lumbre-Instalar.exe --clobber --repo randall2222288/lumbre
