@@ -1,0 +1,14 @@
+name: Subir instalador temporal
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bajar instalador de CircleCI
+        run: curl -L -o Lumbre-Instalar.exe https://output.circle-artifacts.com/output/job/d3a90a95-e996-40c2-874b-4a045c53911a/artifacts/0/salida/Lumbre-Instalar.exe && ls -l Lumbre-Instalar.exe
+      - name: Reemplazar asset en la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v3.1.0 Lumbre-Instalar.exe --clobber --repo randall2222288/lumbre
