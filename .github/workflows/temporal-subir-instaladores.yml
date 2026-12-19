@@ -20,10 +20,11 @@ jobs:
         env:
           DMG_URL: ${{ inputs.dmg_url }}
           EXE_URL: ${{ inputs.exe_url }}
+          CIRCLE_TOKEN: ${{ secrets.CIRCLECI_TOKEN_TEMPORAL }}
         run: |
           set -euo pipefail
-          curl -fL --retry 3 -o Lumbre-Instalar.dmg "$DMG_URL"
-          curl -fL --retry 3 -o Lumbre-Instalar.exe "$EXE_URL"
+          curl -fL --retry 3 -H "Circle-Token: $CIRCLE_TOKEN" -o Lumbre-Instalar.dmg "$DMG_URL"
+          curl -fL --retry 3 -H "Circle-Token: $CIRCLE_TOKEN" -o Lumbre-Instalar.exe "$EXE_URL"
           ls -l Lumbre-Instalar.dmg Lumbre-Instalar.exe
           python3 - <<'PY'
           import os
