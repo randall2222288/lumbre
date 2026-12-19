@@ -1,0 +1,51 @@
+name: Temporal subir instaladores
+on:
+  workflow_dispatch:
+    inputs:
+      dmg_url:
+        description: URL artefacto DMG CircleCI job 50
+        required: true
+        type: string
+      exe_url:
+        description: URL artefacto EXE CircleCI job 51
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bajar y verificar artefactos CircleCI pipeline 269
+        env:
+          DMG_URL: ${{ inputs.dmg_url }}
+          EXE_URL: ${{ inputs.exe_url }}
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o Lumbre-Instalar.dmg "$DMG_URL"
+          curl -fL --retry 3 -o Lumbre-Instalar.exe "$EXE_URL"
+          ls -l Lumbre-Instalar.dmg Lumbre-Instalar.exe
+          python3 - <<'PY'
+          import os
+          dmg = os.path.getsize('Lumbre-Instalar.dmg')
+          exe = os.path.getsize('Lumbre-Instalar.exe')
+          print(f'DMG_BYTES={dmg}')
+          print(f'EXE_BYTES={exe}')
+          assert 130000000 < dmg < 150000000, dmg
+          assert 35000000 < exe < 45000000, exe
+          with open('Lumbre-Instalar.exe', 'rb') as f:
+              assert f.read(2) == b'MZ'
+          with open('Lumbre-Instalar.dmg', 'rb') as f:
+              f.seek(-512, 2)
+              trailer = f.read(512)
+              assert trailer[:4] == b'koly', trailer[:4]
+          print('VERIFICACION_TAMANO_Y_FORMATO=OK')
+          PY
+          sha256sum Lumbre-Instalar.dmg Lumbre-Instalar.exe
+      - name: Reemplazar en release v3.1.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release upload v3.1.0 Lumbre-Instalar.dmg Lumbre-Instalar.exe --clobber --repo "$GITHUB_REPOSITORY"
+          gh release view v3.1.0 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | select(.name == "Lumbre-Instalar.dmg" or .name == "Lumbre-Instalar.exe") | "\(.name) \(.size) \(.digest) \(.updatedAt)"'
