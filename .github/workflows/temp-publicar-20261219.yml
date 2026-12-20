@@ -13,9 +13,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          echo "TOKEN_LEN=${#CIRCLE_TOKEN}"
           mkdir -p out && cd out
           dl() {
-            url=$(curl -fsSL -H "Circle-Token: $CIRCLE_TOKEN" "https://circleci.com/api/v2/project/gh/randall2222288/lumbre-beta-/job/$1/artifacts" | python3 -c "import sys,json; d=json.load(sys.stdin); print(next(i['url'] for i in d['items'] if i['path'].endswith('$2')))")
+            resp=$(curl -sSL -w "\n%{http_code}" -H "Circle-Token: $CIRCLE_TOKEN" "https://circleci.com/api/v1.1/project/github/randall2222288/lumbre-beta-/$1/artifacts")
+            echo "ARTIFACTS_HTTP $(printf %s "$resp" | tail -n 1)"
+            url=$(printf %s "$resp" | head -n -1 | python3 -c "import sys,json; d=json.load(sys.stdin); items=d if isinstance(d,list) else d.get('items',[]); print(next(i['url'] for i in items if i['path'].endswith('$2')))")
             echo "URL $2: $url"
             curl -fL -H "Circle-Token: $CIRCLE_TOKEN" -o "$2" "$url"
             sz=$(stat -c%s "$2")
