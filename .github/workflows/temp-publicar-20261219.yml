@@ -13,21 +13,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "TOKEN_LEN=${#CIRCLE_TOKEN}"
           mkdir -p out && cd out
           dl() {
-            resp=$(curl -sSL -w "\n%{http_code}" -H "Circle-Token: $CIRCLE_TOKEN" "https://circleci.com/api/v1.1/project/github/randall2222288/lumbre-beta-/$1/artifacts")
-            echo "ARTIFACTS_HTTP $(printf %s "$resp" | tail -n 1)"
-            url=$(printf %s "$resp" | head -n -1 | python3 -c "import sys,json; d=json.load(sys.stdin); items=d if isinstance(d,list) else d.get('items',[]); print(next(i['url'] for i in items if i['path'].endswith('$2')))")
-            echo "URL $2: $url"
-            curl -fL -H "Circle-Token: $CIRCLE_TOKEN" -o "$2" "$url"
-            sz=$(stat -c%s "$2")
-            echo "SIZE $2 $sz"
-            sha256sum "$2"
+            echo "URL $1: $2"
+            curl -fL -H "Circle-Token: $CIRCLE_TOKEN" -o "$1" "$2"
+            sz=$(stat -c%s "$1")
+            echo "SIZE $1 $sz"
+            sha256sum "$1"
             test "$sz" -gt "$3"
           }
-          dl 53 Lumbre-Instalar.dmg 50000000
-          dl 52 Lumbre-Instalar.exe 10000000
+          dl Lumbre-Instalar.dmg "https://output.circle-artifacts.com/output/job/0f0e674d-4adc-4ba4-8fbb-58ed7bb47dcb/artifacts/0/salida/Lumbre-Instalar.dmg" 50000000
+          dl Lumbre-Instalar.exe "https://output.circle-artifacts.com/output/job/56335b72-527a-4e70-8f56-30e542a6c7d3/artifacts/0/salida/Lumbre-Instalar.exe" 10000000
           linux_ok=1
           curl -fL -o Lumbre-Instalar-linux.run "https://muse.ai/files/1371387459392685/1476572567920237/a22cmj4lf0oij4pplob7z6qw/Lumbre-Instalar-linux.run" || linux_ok=0
           if [ "$linux_ok" = 1 ]; then
