@@ -1,0 +1,43 @@
+name: temp-publicar-20261219
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      CIRCLE_TOKEN: ${{ secrets.CIRCLE_TEMP_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Bajar verificar y publicar
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p out && cd out
+          dl() {
+            url=$(curl -fsSL -H "Circle-Token: $CIRCLE_TOKEN" "https://circleci.com/api/v2/project/gh/randall2222288/lumbre-beta-/job/$1/artifacts" | python3 -c "import sys,json; d=json.load(sys.stdin); print(next(i['url'] for i in d['items'] if i['path'].endswith('$2')))")
+            echo "URL $2: $url"
+            curl -fL -H "Circle-Token: $CIRCLE_TOKEN" -o "$2" "$url"
+            sz=$(stat -c%s "$2")
+            echo "SIZE $2 $sz"
+            sha256sum "$2"
+            test "$sz" -gt "$3"
+          }
+          dl 53 Lumbre-Instalar.dmg 50000000
+          dl 52 Lumbre-Instalar.exe 10000000
+          linux_ok=1
+          curl -fL -o Lumbre-Instalar-linux.run "https://muse.ai/files/1371387459392685/1476572567920237/a22cmj4lf0oij4pplob7z6qw/Lumbre-Instalar-linux.run" || linux_ok=0
+          if [ "$linux_ok" = 1 ]; then
+            sz=$(stat -c%s Lumbre-Instalar-linux.run)
+            echo "SIZE Lumbre-Instalar-linux.run $sz"
+            sha256sum Lumbre-Instalar-linux.run
+            if [ "$sz" != "44491563" ]; then linux_ok=0; fi
+            echo "1eac87b0469b89280bbc271016dd9fed579703c29da8270131ffb9ca647eb05b  Lumbre-Instalar-linux.run" | sha256sum -c - || linux_ok=0
+          fi
+          echo "LINUX_OK=$linux_ok"
+          gh release upload v3.1.0 Lumbre-Instalar.dmg Lumbre-Instalar.exe --clobber --repo randall2222288/lumbre
+          if [ "$linux_ok" = 1 ]; then
+            gh release upload v3.1.0 Lumbre-Instalar-linux.run --clobber --repo randall2222288/lumbre
+          fi
+          gh api repos/randall2222288/lumbre/releases/tags/v3.1.0 --jq '.assets[] | "\(.name) \(.size) \(.digest) \(.updated_at)"'
+          test "$linux_ok" = 1
