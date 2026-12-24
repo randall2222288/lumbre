@@ -1,97 +1,21 @@
-Licencia Lumbre v1.0
+MIT License
 
 Copyright (c) 2026 Randall leonardo Hodgson Fenly
 
-Actualizada 2026-11-22: se añade §7 (instaladores oficiales), decidida
-por el dueño el 2026-11-08. Todo lo demás sigue igual.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-Lumbre fue creado por Randall leonardo Hodgson Fenly a los 19 años.
-Él es el dueño único y titular de todos los derechos del lenguaje Lumbre.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-1. USO GRATIS.
-Cualquier persona puede usar Lumbre gratis, al máximo, sin pagar:
-usar el lenguaje, escribir programas en Lumbre, ejecutar esos programas,
-y distribuir los programas que escriba en Lumbre.
-
-2. DUEÑO ÚNICO.
-Solo el dueño puede avanzar, actualizar, modificar o cambiar el lenguaje
-Lumbre, incluyendo el intérprete, el compilador, la VM, el JIT, los motores
-(Nexus, Tensor Engine, TITAN, HyperCore, Aether, Minerva, Planificador Global,
-Motor Randall), los paquetes oficiales, la documentación y esta licencia.
-
-3. SIN MODIFICAR EL LENGUAJE.
-Nadie puede modificar, alterar, bifurcar (fork), reescribir, descompilar,
-o distribuir versiones modificadas de Lumbre, ni total ni parcialmente,
-sin permiso escrito del dueño.
-Los programas escritos EN Lumbre pertenecen a quien los escribió; el
-lenguaje Lumbre en sí sigue siendo del dueño.
-
-4. CÓDIGO FUENTE PRIVADO.
-El código fuente de Lumbre es privado. Esta licencia no otorga acceso
-al código fuente, ni derecho a copiarlo, extraerlo o reconstruirlo.
-
-5. SIN GARANTÍA.
-LUMBRE SE ENTREGA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O
-IMPLÍCITA. EN NINGÚN CASO EL DUEÑO SERÁ RESPONSABLE POR RECLAMOS, DAÑOS
-O PÉRDIDAS DERIVADAS DEL USO DE LUMBRE.
-
-6. VERSIÓN AUTORITATIVA.
-Esta versión en español es la autoritativa. Cualquier traducción es
-solo referencia.
-
-7. INSTALADORES OFICIALES.
-Los instaladores oficiales de Lumbre —los paquetes que instalan el
-lenguaje (tar.gz, zip, .deb, setup.exe, .dmg/.pkg, APK y cualquier otro
-paquete oficial)— solo los reparte el dueño por su canal oficial.
-Nadie puede repartir, copiar para otros, subir a otro sitio ni vender
-los instaladores oficiales, ni total ni parcialmente, sin permiso
-escrito del dueño.
-Lo que sí se puede repartir gratis son los programas que cada uno
-escribió en Lumbre (§1). Esta regla vale desde el 2026-11-08, fecha
-en que el dueño la decidió.
-
----
-Lumbre License v1.0 (English reference — Spanish version governs)
-
-Copyright (c) 2026 Randall leonardo Hodgson Fenly
-
-Lumbre was created by Randall leonardo Hodgson Fenly at age 19.
-He is the sole owner and holder of all rights to the Lumbre language.
-
-1. FREE USE. Anyone may use Lumbre free of charge, to the fullest:
-use the language, write programs in Lumbre, run those programs,
-and distribute programs they wrote in Lumbre.
-
-2. SOLE OWNER. Only the owner may advance, update, modify or change
-the Lumbre language, including the interpreter, compiler, VM, JIT,
-engines (Nexus, Tensor Engine, TITAN, HyperCore, Aether, Minerva,
-Global Planner, Randall Engine), official packages, documentation
-and this license.
-
-3. NO MODIFICATION OF THE LANGUAGE. No one may modify, alter, fork,
-rewrite, decompile, or distribute modified versions of Lumbre, in
-whole or in part, without written permission from the owner.
-Programs written IN Lumbre belong to their author; the Lumbre
-language itself remains the owner's.
-
-4. PRIVATE SOURCE. Lumbre source code is private. This license
-grants no access to the source code, nor any right to copy,
-extract or reconstruct it.
-
-5. NO WARRANTY. LUMBRE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE OWNER BE
-LIABLE FOR ANY CLAIM, DAMAGES OR LOSSES ARISING FROM THE USE
-OF LUMBRE.
-
-6. GOVERNING VERSION. The Spanish version above governs.
-Any translation is for reference only.
-
-7. OFFICIAL INSTALLERS.
-The official Lumbre installers — the packages that install the
-language (tar.gz, zip, .deb, setup.exe, .dmg/.pkg, APK and any other
-official package) — may only be distributed by the owner through
-his official channel. No one may redistribute, copy for others,
-upload elsewhere or sell the official installers, in whole or in
-part, without written permission from the owner.
-What anyone may freely share are the programs they wrote in Lumbre
-(§1). This rule applies since 2026-11-08, when the owner decided it.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
